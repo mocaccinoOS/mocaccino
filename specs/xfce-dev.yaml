@@ -32,6 +32,7 @@ packages:
   - apps/neofetch
   - apps/vim
   - apps/xarchiver
+  - apps/xreader
   uefi:
   - live/systemd-boot
   - system/mocaccino-live-boot

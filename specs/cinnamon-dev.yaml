@@ -33,6 +33,7 @@ packages:
   - apps/vim
   - apps/vlc
   - apps/xarchiver
+  - apps/xreader
   uefi:
   - live/systemd-boot
   - system/mocaccino-live-boot
