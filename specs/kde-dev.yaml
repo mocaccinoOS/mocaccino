@@ -24,6 +24,7 @@ packages:
   - sys-kernel/mocaccino-dracut
   - fonts/noto-cjk
   - apps/firefox
+  - apps/vajo
   - apps/vim
   - apps/vlc
   - apps/btop
