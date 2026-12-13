@@ -4,7 +4,7 @@
         "boot_wait": "{{user `sleep`}}",
         "disk_size": "{{user `disk_size`}}",
         "guest_additions_mode": "disable",
-        "guest_os_type": "MocaccinoOS",
+        "guest_os_type": "Linux26_64",
         "headless": true,
         "iso_url": "{{user `iso`}}",
         "memory": 1024,

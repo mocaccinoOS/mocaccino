@@ -88,7 +88,7 @@ jobs:
   #     steps:
   #     - uses: actions/checkout@v5
   #     - name: Download ISO
-  #       uses: actions/download-artifact@v5
+  #       uses: actions/download-artifact@v7
   #       with:
   #         name: mOS-${{ matrix.spec }}.iso.zip
 
@@ -109,7 +109,8 @@ jobs:
   #           packer/*.tar.gz
 
   vbox:
-      runs-on: macos-latest
+      # Intel runner: VirtualBox cannot run x86_64 guests on Apple Silicon.
+      runs-on: macos-15-intel
       needs: iso
       strategy:
         matrix:
@@ -119,7 +120,7 @@ jobs:
       steps:
       - uses: actions/checkout@v5
       - name: Download ISO
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v7
         with:
           name: mOS-${{ matrix.spec }}.iso.zip
 
@@ -127,6 +128,10 @@ jobs:
         run: |
           brew tap hashicorp/tap
           brew install hashicorp/tap/packer
+          brew install --cask virtualbox
+          export PATH="/Applications/VirtualBox.app/Contents/MacOS:$PATH"
+          VBoxManage --version
+          echo "/Applications/VirtualBox.app/Contents/MacOS" >> "$GITHUB_PATH"
       - name: Build VBox Image 🔧
         run: |
           packer plugins install github.com/hashicorp/virtualbox
@@ -141,7 +146,8 @@ jobs:
             packer/*.tar.gz
 
   vbox-vagrant:
-      runs-on: macos-latest
+      # Intel runner: VirtualBox cannot run x86_64 guests on Apple Silicon.
+      runs-on: macos-15-intel
       needs: iso
       strategy:
         matrix:
@@ -151,13 +157,17 @@ jobs:
       steps:
       - uses: actions/checkout@v5
       - name: Download ISO
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v7
         with:
           name: mOS-${{ matrix.spec }}.iso.zip
       - name: Install deps
         run: |
           brew tap hashicorp/tap
           brew install hashicorp/tap/packer
+          brew install --cask virtualbox
+          export PATH="/Applications/VirtualBox.app/Contents/MacOS:$PATH"
+          VBoxManage --version
+          echo "/Applications/VirtualBox.app/Contents/MacOS" >> "$GITHUB_PATH"
       - name: Build VBox Image 🔧
         run: |
           packer plugins install github.com/hashicorp/virtualbox
@@ -172,7 +182,8 @@ jobs:
             packer/*.box
 
   tests:
-      runs-on: macos-latest
+      # Intel runner: VirtualBox cannot run x86_64 guests on Apple Silicon.
+      runs-on: macos-15-intel
       needs: vbox-vagrant
       strategy:
         matrix:
@@ -181,12 +192,20 @@ jobs:
            flavor: "Minimal"
       steps:
       - name: Install Go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v6
         with:
             go-version: '^1.16'
       - uses: actions/checkout@v5
+      - name: Install deps
+        run: |
+          brew install --cask vagrant
+          brew install --cask virtualbox
+          export PATH="/Applications/VirtualBox.app/Contents/MacOS:$PATH"
+          vagrant --version
+          VBoxManage --version
+          echo "/Applications/VirtualBox.app/Contents/MacOS" >> "$GITHUB_PATH"
       - name: Download vagrant box
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v7
         with:
           name: mOS-${{ matrix.spec }}.box
           path: packer
@@ -218,7 +237,7 @@ jobs:
       steps:
       - uses: actions/checkout@v5
       - name: Download ISO
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v7
         with:
           name: mOS-${{ matrix.spec }}.iso.zip
           path: release
