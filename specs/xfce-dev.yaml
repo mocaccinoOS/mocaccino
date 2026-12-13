@@ -30,6 +30,7 @@ packages:
   - apps/firefox
   - apps/lightdm
   - apps/neofetch
+  - apps/vajo
   - apps/vim
   - apps/xarchiver
   - apps/xreader

@@ -30,6 +30,7 @@ packages:
   - apps/firefox
   - apps/gparted
   - apps/neofetch
+  - apps/vajo
   - apps/vim
   - apps/vlc
   - apps/xarchiver

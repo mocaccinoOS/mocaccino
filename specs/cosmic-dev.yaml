@@ -28,6 +28,7 @@ packages:
   - apps/cosmic-store
   - apps/gparted
   - apps/firefox
+  - apps/vajo
   - apps/vim
   - apps/btop
   - apps/neofetch

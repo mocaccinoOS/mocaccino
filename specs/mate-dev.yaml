@@ -31,6 +31,7 @@ packages:
   - apps/firefox
   - apps/gparted
   - apps/neofetch
+  - apps/vajo
   - apps/vim
   uefi:
   - live/systemd-boot
