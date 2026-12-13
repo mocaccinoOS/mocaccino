@@ -7,6 +7,7 @@ on:
   push:
     paths:
     - 'conf/**'
+    - 'packer/**'
     - 'specs/**'
     - 'scripts/**'
     - '.github/workflows/**'
@@ -14,6 +15,7 @@ on:
   pull_request:
     paths:
     - 'conf/**'
+    - 'packer/**'
     - 'specs/**'
     - 'scripts/**'
     - '.github/workflows/**'
