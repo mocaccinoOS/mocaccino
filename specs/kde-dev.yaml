@@ -15,6 +15,7 @@ packages:
   - system/mocaccino-calamares
   - init/mocaccino-skel
   - system/mocaccino-wallpaper
+  - themes/mocaccino-bash
   - themes/mocaccino-plymouth
   - themes/plasma
   - mocaccino/live-setup

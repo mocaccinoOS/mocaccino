@@ -17,8 +17,9 @@ packages:
   - init/mocaccino-skel
   - system/mocaccino-init
   - system/mocaccino-wallpaper
-  - themes/mocaccino-plymouth
   - themes/mate
+  - themes/mocaccino-bash
+  - themes/mocaccino-plymouth
   - mocaccino/live-setup
   - mocaccino-release/desktop
   - mocaccino/udev-rules

@@ -18,6 +18,7 @@ packages:
   - system/mocaccino-wallpaper
   - themes/gnome
   - themes/mocaccino-plymouth
+  - themes/mocaccino-bash
   - mocaccino/live-setup
   - mocaccino-release/desktop
   - mocaccino/udev-rules
