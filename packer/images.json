@@ -74,7 +74,12 @@
       },
      {
         "inline": [
-          "AUTOMATED_INSTALL=true /usr/sbin/mocaccino-unattended-installer",
+          "set -ex",
+          "export AUTOMATED_INSTALL=true",
+          "INSTALLER=/usr/sbin/mocaccino-unattended-installer",
+          "if [ ! -x \"$INSTALLER\" ]; then INSTALLER=$(command -v mocaccino-unattended-installer 2>/dev/null || true); fi",
+          "if [ -z \"$INSTALLER\" ] || [ ! -x \"$INSTALLER\" ]; then echo 'installer missing, attempting install'; luet repo update || true; luet install -y mocaccino/unattended-install; INSTALLER=$(command -v mocaccino-unattended-installer 2>/dev/null || echo /usr/sbin/mocaccino-unattended-installer); fi",
+          "\"$INSTALLER\"",
           "if [ ! -d /mnt/mocaccino/etc/yip.d/ ] ; then mkdir -p /mnt/mocaccino/etc/yip.d/; fi",
           "if [ {{user `vagrant`}} == true ]; then cp -rf /vagrant.yaml /mnt/mocaccino/etc/yip.d/vagrant.yaml; fi",
           "cp -rf /config.yaml /mnt/mocaccino/etc/yip.d/config.yaml"
