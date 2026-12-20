@@ -18,6 +18,7 @@ packages:
   - system/mocaccino-init
   - system/mocaccino-wallpaper
   - system/mocaccino-grub-splash
+  - themes/mocaccino-bash
   - themes/mocaccino-plymouth
   - mocaccino/live-setup
   - mocaccino-release/desktop

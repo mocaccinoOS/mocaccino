@@ -18,6 +18,7 @@ packages:
   - init/mocaccino-skel
   - system/mocaccino-wallpaper
   - system/mocaccino-grub-splash
+  - themes/mocaccino-bash
   - themes/mocaccino-plymouth
   - themes/xfce
   - mocaccino/live-setup

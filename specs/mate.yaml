@@ -18,6 +18,7 @@ packages:
   - system/mocaccino-calamares
   - init/mocaccino-skel
   - system/mocaccino-wallpaper
+  - themes/mocaccino-bash
   - themes/mocaccino-plymouth
   - system/mocaccino-grub-splash
   - mocaccino/live-setup
