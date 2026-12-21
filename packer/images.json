@@ -1,15 +1,17 @@
 {
     "builders": [
       {
-        "boot_wait": "{{user `sleep`}}",
+        "boot_wait": "2s",
         "boot_command": [
-          "<enter><wait5>",
-          "root<enter><wait5>",
-          "{{user `root_password`}}<enter><wait10>",
-          "rm -f /etc/ssh/sshd_config.d/9999999gentoo-pam.conf; ",
-          "printf 'PasswordAuthentication yes\\nPermitRootLogin yes\\nUsePAM yes\\n' > /etc/ssh/sshd_config.d/99-packer.conf; ",
-          "systemctl restart sshd || /usr/sbin/sshd; ",
-          "echo SSH_READY<enter>"
+          "console<enter>",
+          "<wait30><wait30><wait30><wait30><wait30><wait30><wait30><wait30><wait30><wait30>",
+          "<leftAltOn><f2><leftAltOff><wait5>",
+          "<enter><wait10>",
+          "root<enter><wait10>",
+          "{{user `root_password`}}<enter><wait20>",
+          "rm -f /etc/ssh/sshd_config.d/9999999gentoo-pam.conf<enter><wait5>",
+          "printf 'PasswordAuthentication yes\\nPermitRootLogin yes\\nUsePAM yes\\n' > /etc/ssh/sshd_config.d/99-packer.conf<enter><wait5>",
+          "systemctl restart sshd || /usr/sbin/sshd<enter><wait10>"
         ],
         "cpus": 2,
         "disk_size": "{{user `disk_size`}}",
