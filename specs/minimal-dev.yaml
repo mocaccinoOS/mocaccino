@@ -7,7 +7,7 @@ packages:
   - kernel/mocaccino-lts-initramfs
   - kernel-modules/virtualbox-guest-additions-lts
   - firmware/linux-firmware
-  - layers/system-x
+  - layers/core
   - layers/X
   - system-profile/default-systemd
   - system-profile/ssh-systemd
